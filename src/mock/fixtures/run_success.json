@@ -1,0 +1,357 @@
+[
+  {
+    "type": "run_started",
+    "run_id": "r_001",
+    "query": "Analyse Apple's R&D intensity vs large-cap peers (2019–2023)",
+    "timestamp": 0
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "Breaking into: (1) Apple 10-K fetch, (2) peer identification, (3) parallel peer fetches, (4) synthesis. Will spawn t_001 first, then parallel group once Apple data is in.",
+    "timestamp": 1200
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_001",
+    "label": "Fetch Apple 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": [],
+    "timestamp": 2000
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_001",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 2100
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_001",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=AAPL, form=10-K, years=2019–2023",
+    "timestamp": 2500
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_001",
+    "tool": "sec_edgar_search",
+    "output_summary": "5 filings found. Extracting R&D line items from each annual report.",
+    "timestamp": 4800
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_001",
+    "content": "Apple R&D spend: 2019 $16.2B → 2020 $18.8B → 2021 $21.9B → 2022 $26.3B → 2023 $29.9B (+84% over period)",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 6000
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_001",
+    "tool": "revenue_normalizer",
+    "input_summary": "ticker=AAPL, metric=rd_intensity, years=2019–2023",
+    "timestamp": 6400
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_001",
+    "tool": "revenue_normalizer",
+    "output_summary": "R&D intensity: 6.3% (2019) → 6.7% (2020) → 6.9% (2021) → 7.3% (2022) → 8.0% (2023)",
+    "timestamp": 7800
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_001",
+    "content": "Apple R&D intensity: 6.3% → 8.0% (2019–2023). Steady upward trend across all 5 years.",
+    "is_final": true,
+    "quality_score": 0.91,
+    "timestamp": 8200
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_001",
+    "status": "complete",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 8300
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_002",
+    "label": "Fetch Microsoft 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch",
+    "depends_on": ["t_001"],
+    "timestamp": 8800
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_003",
+    "label": "Fetch Alphabet 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch",
+    "depends_on": ["t_001"],
+    "timestamp": 8800
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_004",
+    "label": "Fetch Meta 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch",
+    "depends_on": ["t_001"],
+    "timestamp": 8800
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_002",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 8900
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_003",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 8900
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 8950
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_002",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=MSFT, form=10-K, years=2019–2023",
+    "timestamp": 9200
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_003",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=GOOGL, form=10-K, years=2019–2023",
+    "timestamp": 9350
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_004",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=META, form=10-K, years=2019–2023",
+    "timestamp": 9500
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_003",
+    "tool": "sec_edgar_search",
+    "output_summary": "5 filings found. Extracting R&D line items.",
+    "timestamp": 11200
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_002",
+    "tool": "sec_edgar_search",
+    "output_summary": "5 filings found. Extracting R&D line items.",
+    "timestamp": 11600
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "failed",
+    "error": "SEC EDGAR rate limit hit. Retrying in 10s.",
+    "reason": null,
+    "message": null,
+    "timestamp": 12000
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_003",
+    "content": "Alphabet R&D spend: 2019 $26.0B → 2023 $45.4B. Intensity declining: 15.1% → 14.9%.",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 12500
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_002",
+    "content": "Microsoft R&D spend: 2019 $16.9B → 2023 $27.2B. Intensity slightly declining: 13.1% → 12.9%.",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 12800
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": "Retry attempt 1",
+    "timestamp": 13200
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_004",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=META, form=10-K, years=2019–2023 (retry)",
+    "timestamp": 13400
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_002",
+    "tool": "revenue_normalizer",
+    "input_summary": "ticker=MSFT, metric=rd_intensity, years=2019–2023",
+    "timestamp": 13600
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_003",
+    "tool": "revenue_normalizer",
+    "input_summary": "ticker=GOOGL, metric=rd_intensity, years=2019–2023",
+    "timestamp": 13700
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_002",
+    "tool": "revenue_normalizer",
+    "output_summary": "MSFT R&D intensity computed across 5 years. Data validated.",
+    "timestamp": 15000
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_003",
+    "tool": "revenue_normalizer",
+    "output_summary": "GOOGL R&D intensity computed across 5 years. Data validated.",
+    "timestamp": 15200
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_002",
+    "content": "Microsoft R&D intensity: 13.1% (2019) → 12.9% (2023). Absolute spend doubled but intensity slightly compressed by revenue growth.",
+    "is_final": true,
+    "quality_score": 0.88,
+    "timestamp": 15800
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_002",
+    "status": "complete",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 15900
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_003",
+    "content": "Alphabet R&D intensity: 15.1% (2019) → 14.9% (2023). Highest absolute spend among peers, intensity stable.",
+    "is_final": true,
+    "quality_score": 0.92,
+    "timestamp": 16100
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_003",
+    "status": "complete",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 16200
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "cancelled",
+    "error": null,
+    "reason": "sufficient_data",
+    "message": "3 of 4 peers fetched. Coordinator proceeding with available data.",
+    "timestamp": 16500
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_005",
+    "label": "Synthesise R&D intensity comparison",
+    "agent": "synthesis_agent",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": ["t_001", "t_002", "t_003"],
+    "timestamp": 16800
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_005",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 16900
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "t_005",
+    "thought": "Have data for Apple, Microsoft, Alphabet. Meta was cancelled — sufficient_data flag means 3-company comparison is viable. Will note Meta exclusion in output. Structuring: trend analysis → intensity comparison → peer ranking → key insight.",
+    "timestamp": 17200
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_005",
+    "content": "Drafting synthesis: Apple shows strongest intensity growth (+1.7pp). Peers declining or flat. Apple closing the gap...",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 18000
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_005",
+    "content": "Apple's R&D intensity has grown from 6.3% to 8.0% of revenue (2019–2023), outpacing Microsoft (13.1%→12.9%) and Alphabet (15.1%→14.9%) in absolute dollar growth but still lagging peers in intensity ratio. Apple is closing the gap faster than any peer. Meta data unavailable — excluded from comparison. Note: Apple's intensity growth is partly driven by services pivot requiring sustained platform R&D.",
+    "is_final": true,
+    "quality_score": 0.94,
+    "timestamp": 19800
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_005",
+    "status": "complete",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 19900
+  },
+  {
+    "type": "run_complete",
+    "run_id": "r_001",
+    "status": "complete",
+    "duration_ms": 21400,
+    "task_count": 5,
+    "output": {
+      "summary": "Apple's R&D intensity has grown from 6.3% to 8.0% of revenue (2019–2023), outpacing Microsoft (13.1%→12.9%) and Alphabet (15.1%→14.9%) in absolute dollar growth but still lagging both in intensity ratio. Apple added $13.7B in R&D spend over the period (+84%), the largest absolute increase. Microsoft's intensity compressed slightly as revenue grew faster than R&D investment. Alphabet maintained the highest intensity among peers. Meta data was unavailable and excluded from this comparison.\n\nKey insight: Apple is closing the R&D intensity gap faster than any peer in this set. If current trends hold, Apple may match Microsoft's intensity by 2026.",
+      "citations": [
+        { "ref_id": "c1", "title": "Apple 10-K 2023", "source": "SEC EDGAR", "page": 48 },
+        { "ref_id": "c2", "title": "Apple 10-K 2019", "source": "SEC EDGAR", "page": 44 },
+        { "ref_id": "c3", "title": "Microsoft 10-K 2023", "source": "SEC EDGAR", "page": 51 },
+        { "ref_id": "c4", "title": "Alphabet 10-K 2023", "source": "SEC EDGAR", "page": 62 }
+      ]
+    },
+    "timestamp": 21400
+  }
+]
